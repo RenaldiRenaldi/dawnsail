@@ -1,0 +1,3 @@
+let audio;
+export function wakeSound(){if(!audio)audio=new AudioContext();if(audio.state==='suspended')audio.resume().catch(()=>{});}
+export function chime(kind,muted){if(!audio||muted)return;const notes=kind==='find'?[392,523,784]:kind==='lose'?[174,130,87]:[261,329,392];notes.forEach((f,i)=>{const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime+i*.13;osc.type='sine';osc.frequency.value=f;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.07,t+.015);gain.gain.exponentialRampToValueAtTime(.001,t+.4);osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+.42);});}

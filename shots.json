@@ -1,0 +1,10 @@
+{
+  "screenshots": [
+    {"file":"01-cover.jpg","url":"/?shot=cover","description":"Solenne, world six: sail on the habitable edge; live payout formula."},
+    {"file":"02-system.jpg","url":"/?shot=system","description":"Five claimed worlds, Solenne 94 percent, Far Dawn locked; discovery log."},
+    {"file":"03-draft.jpg","url":"/?shot=draft","description":"Three priced upgrade choices, owned tiers and fifteen discoveries."},
+    {"file":"04-fardawn.jpg","url":"/?shot=fardawn","description":"Seven charted worlds, twenty-one discoveries, endless voyage unlocked."}
+  ],
+  "viewport":{"width":1280,"height":800},
+  "capture":"Chromium headless; direct JPEG capture; no image postprocessing"
+}
