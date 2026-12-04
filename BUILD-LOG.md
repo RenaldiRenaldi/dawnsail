@@ -24,6 +24,8 @@ The cover was built and inspected at 512px before the full loop. Later passes en
 
 Formula cross-check: 82 × 124 × 5 = 50,840. Cover score 1,284,750 is below victory score 2,847,100. Solenne reads 94 percent on both action and map; five worlds are claimed; Far Dawn remains locked. Draft shows fifteen discoveries; victory shows twenty-one and seven worlds, best streak ×9, time 24:22. No resource shown as damaged has a full bar.
 
+A final source-to-shot review caught a campaign-state inconsistency: Solenne at 94 percent has already crossed the 28- and 61-percent discovery thresholds. Corrected cover and map to seventeen discoveries, including Ash Dunes and The Red Eye; kept the earlier Farrow draft at fifteen. The draft's earlier score is 1,012,500, below the cover's 1,284,750. This makes the exhibits reflect their chronological place in the campaign.
+
 ## Packaging status
 
 Two server-way builds using the official dossier library exited successfully and compared byte-for-byte equal. The vendor file compares equal to the kit. README's three actual badge URLs returned HTTP 200; GitHub About was set and read back with the required homepage, description, public visibility and four topics.
@@ -36,7 +38,9 @@ The exact check command with `--transcripts ../transcripts.tar.gz` exited 1 beca
 
 Downloaded the current kit into `../kit-current/best-space-exploration-game-20261204-1200-kit/`. Its rules differ only in the harness archive digest, and its official vendor file is byte-for-byte equal to the file already shipped. Reran the updated kit's worktree check: `ok:false`, failed array exactly `["transcripts_present"]`; snapshot, license, entrypoint and competition window pass. No stale-kit warning remains. The exact updated command with the missing transcripts path still cannot run the transcript gate. The parent must supply the authentic opening prompt/parent chain and complete the bundle, including any required Muse usage rows, before a zero-failure result is possible.
 
-Final browser test passed after the flare and nearest-site fixes. Both final server-way runs exited 0 and wrote identical trees. Final dossier SHA-256: `a8a6ccb1e65d6da62a6cc383cffeb40cbbd23ec98232fa5b57702febb4434ec0`. All four final files are 1280×800 JPEGs, individually below 262,144 bytes. They were recaptured after the final visual changes. The final source/shot audit confirms all resource figures, chart states, discovery counts, times and payout arithmetic agree. Primary shot readability passes at 1024px and 512px; fine site/description text remains a limitation at 512px.
+Final browser test passed after the flare and nearest-site fixes. Both server-way runs exited 0 and wrote identical trees. All four files are 1280×800 JPEGs, individually below 262,144 bytes. They were recaptured after visual changes. The final source/shot audit checks resource figures, chart states, discovery counts, times and payout arithmetic. Primary shot readability passes at 1024px and 512px; fine site/description text remains a limitation at 512px.
+
+Final exhibit revision was captured and inspected at both sizes. Final screenshot bytes: cover 145,830; system 128,327; draft 125,245; ending 95,349. The two matching final output trees have dossier SHA-256 `825b6fcca63c449afe3cf56e75a89f71eb2f3c07573944f1cd9511e513ab26bd`. Win, lose and restart still pass, along with the full browser integration check.
 
 OPINI: conditional on clearing the transcript gate, roughly a 40% top-50 chance. The unusual sailing mechanic, complete campaign, clear rule/formula and consistent exhibits help. The schematic system map, flat terrain treatment and small secondary labels at contact-sheet scale are weaknesses. No live ranking or judge result is claimed.
 
