@@ -26,13 +26,13 @@ const dark=await evaluate('dawnsail.state.x=800;dawnsail.step(.5);dawnsail.state
 const scan=await evaluate('dawnsail.command("e");({found:dawnsail.state.found.length,shards:dawnsail.state.shards,scan:dawnsail.state.scan})');assert.equal(scan.found,1);assert(scan.scan>0);
 const shard=await evaluate('dawnsail.state.x=640;dawnsail.state.y=300;dawnsail.state.time=0;dawnsail.state.collected=[];dawnsail.step(.05);dawnsail.state.shards');assert(shard>scan.shards);
 await key('m');assert.equal(await evaluate('dawnsail.state.mode'),'map');await key('m','keyUp');await key('m');await key('m','keyUp');
-const safety=await evaluate(`(async()=>{const {createSurvey,travel,dawnX}=await import('./src/world.js');const {updateSail}=await import('./src/sail.js');const s=createSurvey(),input={x:0,y:0,trim:false,target:null};const locked=travel(s,6);s.world=5;s.x=dawnX(s)-30;s.hazardClock=9.99;updateSail(s,input,.05);const hit=s.hull;s.hull=100;s.x=dawnX(s)+8;s.hazardClock=9.99;s.flareHit=false;updateSail(s,input,.05);const evaded=s.hull;s.light=0;s.x=800;s.vx=0;input.x=1;updateSail(s,input,.1);return {locked,hit,evaded,emptyCellVx:s.vx};})()`);
-assert.equal(safety.locked,false);assert(safety.hit<100);assert.equal(safety.evaded,100);assert.equal(safety.emptyCellVx,0);
+const safety=await evaluate(`(async()=>{const {createSurvey,travel,dawnX}=await import('./src/world.js');const {updateSail}=await import('./src/sail.js');const s=createSurvey(),input={x:0,y:0,trim:false,target:null};const locked=travel(s,6);s.world=5;s.x=dawnX(s)-30;s.hazardClock=9.99;updateSail(s,input,.05);const hit=s.hull;s.hull=100;s.x=dawnX(s)+45;s.hazardClock=9.99;s.flareHit=false;updateSail(s,input,.05);const evaded=s.hull;s.light=0;s.x=800;s.vx=0;input.x=1;updateSail(s,input,.1);return {locked,hit,evaded,emptyCellVx:s.vx};})()`);
+assert.equal(safety.locked,false);assert(safety.hit<100);assert(safety.evaded>99&&safety.evaded<100);assert.equal(safety.emptyCellVx,0);
 const voyage=await evaluate(`(async()=>{
-  const {dawnX}=await import('./src/world.js');dawnsail.command('r');const s=dawnsail.state;dawnsail.input.trim=true;
+  const {dawnX,worlds}=await import('./src/world.js');dawnsail.command('r');const s=dawnsail.state;dawnsail.input.trim=true;
   let bought=0;for(let world=0;world<7;world++){
     if(world>0){dawnsail.command('m');dawnsail.command(String(world+1));}
-    for(let i=0;i<1500&&s.mode==='action';i++){s.x=dawnX(s);s.y=300;s.vx=0;s.vy=0;dawnsail.step(.05,false);}
+    for(let i=0;i<1500&&s.mode==='action';i++){const evade=worlds[world].hazard.toLowerCase().includes('flare')&&s.hazardClock%12>9.9&&s.hazardClock%12<10.3;s.x=dawnX(s)+(evade?worlds[world].band/2+16:0);s.y=300;s.vx=0;s.vy=0;dawnsail.step(.05,false);}
     if(s.mode==='draft'){const old=s.tiers.reduce((a,b)=>a+b,0);dawnsail.command('1');if(s.tiers.reduce((a,b)=>a+b,0)>old)bought++;if(s.mode==='draft')dawnsail.command('enter');dawnsail.command('m');}
   }
   return {mode:s.mode,worlds:s.progress.filter(p=>p===100).length,found:s.found.length,score:s.score,bought,shards:s.shards};

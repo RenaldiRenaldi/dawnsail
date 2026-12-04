@@ -9,4 +9,5 @@ export const discoveryNotes=[
   'A tiny leaf turns toward the dawn.','The last beacon answers your hail.','A name, a sail, and a place for life.'
 ];
 export function discoverSite(s,site){const id=s.world*3+site;if(s.found.includes(id))return false;s.found.push(id);s.shards+=60;announce(s,`Discovered ${worlds[s.world].sites[site]} · +60 shards`);if(site===0)s.hull=Math.min(100,s.hull+12);if(site===1)s.light=Math.min(100,s.light+15);return true;}
-export function scanNearestSite(s){s.scan=2.2;const site=Math.min(2,Math.floor(s.progress[s.world]/34));const fresh=discoverSite(s,site);if(!fresh)announce(s,`${worlds[s.world].sites[site]}: ${discoveryNotes[s.world*3+site]}`);return fresh;}
+export function nearestSite(s){return [0,1,2].reduce((best,i)=>Math.abs(s.y-(280+i*170))<Math.abs(s.y-(280+best*170))?i:best,0);}
+export function scanNearestSite(s){s.scan=2.2;const site=nearestSite(s);const fresh=discoverSite(s,site);if(!fresh)announce(s,`${worlds[s.world].sites[site]}: ${discoveryNotes[s.world*3+site]}`);return fresh;}
